@@ -134,7 +134,13 @@ top_plot(refined_data$Author, field = "Author", ntop = 10, show.percentage = TRU
 ## Load viola subset
 
 ```{r message = FALSE, warning = FALSE, fig.alt = "load viola metadata"}
-viola_collection <- readRDS("~/finna/inst/extras/viola_collection.rds")
+viola_collection <- readRDS(
+  system.file(
+    "extras",
+    "viola_collection.rds",
+    package = "finna"
+  )
+)
 head(viola_collection)
 ```
 
