@@ -7,6 +7,15 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+### Acknowledgements
+
+This work was supported by the [FIN-CLARIAH](https://www.kielipankki.fi/fin-clariah/)
+project, funded by the Research Council of Finland. This vignette contributes
+to the project's efforts to demonstrate data denoising through multi-table
+integration by combining bibliographic records from Fennica with author
+authority data from Finto (KANTO) to improve the consistency, completeness,
+and reliability of author metadata.
+
 ### Introduction
 
 This document provides an example usage of the search_fennica_authors() function, which links authors from the Fennica catalog to their respective Kanto IDs in Finto's 'Finaf' vocabulary. The function helps enrich metadata for bibliographic records.
