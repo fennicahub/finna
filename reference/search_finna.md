@@ -97,22 +97,22 @@ and provenance information.
 ``` r
 search_results <- search_finna("sibelius", sort = "main_date_str desc", limit = 100)
 #> Warning: Default limit of 100 records is being used. Specify 'limit' argument for more records.
-#> Total results found: 44905
-#> Data fetching completed in 0.45 seconds.
+#> Total results found: 45781
+#> Data fetching completed in 0.56 seconds.
 print(search_results)
 #> # A tibble: 100 × 10
-#>    id                Title Author Year  Language Formats Subjects Library Series
-#>    <chr>             <chr> <chr>  <chr> <chr>    <chr>   <chr>    <chr>   <chr> 
-#>  1 anders.1999498    "Nyt… Koivi… 2026  fin      Kirja,… NA       Anders… NA    
-#>  2 cute.7eb47dd8-88… "The… Tuovi… 2026  eng      Kirja,… lapset … Kulttu… Studi…
-#>  3 fikka.5908101     "\"M… Sibel… 2026  deu      Nuotti  NA       Kansal… NA    
-#>  4 fikka.5908105     "Mäd… Sibel… 2026  deu      Nuotti  NA       Kansal… Werke…
-#>  5 fikka.5908113     "Mäd… Sibel… 2026  deu      Nuotti  NA       Kansal… Jean …
-#>  6 fikka.5908130     "Mäd… Sibel… 2026  deu      Nuotti  NA       Kansal… Deuts…
-#>  7 fikka.5908149     "Fli… Sibel… 2026  swe      Nuotti  NA       Kansal… NA    
-#>  8 fikka.5908162     "\"M… Sibel… 2026  deu      Nuotti  NA       Kansal… Sånge…
-#>  9 fikka.5908164     "The… Sibel… 2026  eng      Nuotti  NA       Kansal… Sånge…
-#> 10 fikka.5908168     "The… Sibel… 2026  eng      Nuotti  NA       Kansal… NA    
+#>    id           Title      Author Year  Language Formats Subjects Library Series
+#>    <chr>        <chr>      <chr>  <chr> <chr>    <chr>   <chr>    <chr>   <chr> 
+#>  1 slsbib.24153 Bonniers … NA     9999  swe      Kirja,… littera… Svensk… Bonni…
+#>  2 slsbib.24834 Nordisk t… NA     9999  nor      Kirja,… Norden;… Svensk… Nordi…
+#>  3 slsbib.32723 Varför är… Sibel… 9999  swe      Kirja,… NA       Svensk… NA    
+#>  4 slsbib.32724 Den först… Sibel… 9999  swe      Kirja,… NA       Svensk… NA    
+#>  5 slsbib.32725 Men min f… Sibel… 9999  swe      Kirja,… NA       Svensk… NA    
+#>  6 slsbib.32726 Norden     Sibel… 9999  swe      Kirja,… NA       Svensk… NA    
+#>  7 slsbib.32727 Våren fly… Sibel… 9999  swe      Kirja,… NA       Svensk… NA    
+#>  8 slsbib.32728 Sen har j… Sibel… 9999  swe      Kirja,… NA       Svensk… NA    
+#>  9 slsbib.32756 Svartsjuk… Sibel… 9999  swe      Kirja,… NA       Svensk… NA    
+#> 10 slsbib.32757 Flickan k… Sibel… 9999  swe      Kirja,… NA       Svensk… NA    
 #> # ℹ 90 more rows
 #> # ℹ 1 more variable: last_indexed <chr>
 ```

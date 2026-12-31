@@ -6,7 +6,7 @@ and testing.
 ## Usage
 
 ``` r
-fennica_subset
+data(fennica_subset)
 ```
 
 ## Format

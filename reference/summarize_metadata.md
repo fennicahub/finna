@@ -68,8 +68,8 @@ package.
 ``` r
 record <- search_finna("sibelius")
 #> Warning: Default limit of 100 records is being used. Specify 'limit' argument for more records.
-#> Total results found: 44905
-#> Data fetching completed in 0.31 seconds.
+#> Total results found: 45781
+#> Data fetching completed in 0.22 seconds.
 overview <- summarize_metadata(
   record,
   fields = c("id", "Title","Author","Year", "Language", "Formats",
@@ -77,24 +77,24 @@ overview <- summarize_metadata(
   overview
 #>           field   n n_non_missing prop_missing n_unique
 #> 1            id 100           100         0.00      100
-#> 2         Title 100           100         0.00        4
-#> 3        Author 100           100         0.00       49
-#> 4          Year 100            98         0.02       40
-#> 5      Language 100            89         0.11        7
-#> 6       Formats 100           100         0.00       11
-#> 7      Subjects 100            72         0.28       63
-#> 8       Library 100           100         0.00       62
+#> 2         Title 100           100         0.00        3
+#> 3        Author 100            99         0.01       49
+#> 4          Year 100            97         0.03       40
+#> 5      Language 100            86         0.14        7
+#> 6       Formats 100           100         0.00       12
+#> 7      Subjects 100            71         0.29       59
+#> 8       Library 100           100         0.00       58
 #> 9        Series 100            23         0.77       14
 #> 10 last_indexed 100             0         1.00        0
-#>                                                                                                                  top_values
-#> 1                                                    abo.kortkat_044103 (1); abo.kortkat_051809 (1); abo.kortkat_099113 (1)
-#> 2                                                                                Sibelius (90); SIBELIUS (5); Sibelius. (4)
-#> 3                                                       Sibelius, Jean (17); Häyrynen, Antti (11); Lampila, Hannu-Ilari (7)
-#> 4                                                                                              1948 (8); 1997 (8); 1945 (6)
-#> 5                                                                                              fin (42); zxx (19); eng (12)
-#> 6                                                       Kirja, Kirja (52); Äänite, CD (17); Lehti/Artikkeli, Artikkeli (14)
-#> 7                                                  Sibelius, Jean. (6); Sibelius, Jean (2); Sibelius, Jean,, 1865-1957. (2)
-#> 8  Kansalliskirjasto, Arto (20); Anders-kirjastot, Kokkola (5); Åbo Akademin kirjasto, Digitoitu korttikatalogi (–1981) (5)
-#> 9                                                                        CD-sivut (4); Plus CD-lehti (4); Plus CD-sivut (3)
-#> 10                                                                                                                     <NA>
+#>                                                                                                                                                                                                                                                                                       top_values
+#> 1                                                                                                                                                                                                                         abo.kortkat_044103 (1); abo.kortkat_051809 (1); abo.kortkat_099113 (1)
+#> 2                                                                                                                                                                                                              Sibelius (95); SIBELIUS (4); Sibelius favourites : Sibelius conducts Sibelius (1)
+#> 3                                                                                                                                                                                                                            Sibelius, Jean (15); Häyrynen, Antti (10); Lampila, Hannu-Ilari (7)
+#> 4                                                                                                                                                                                                                                                                   1997 (9); 1948 (7); 1968 (5)
+#> 5                                                                                                                                                                                                                                                                   fin (42); zxx (18); eng (12)
+#> 6                                                                                                                                                                                                                            Kirja, Kirja (52); Äänite, CD (17); Lehti/Artikkeli, Artikkeli (10)
+#> 7  Sibelius, Jean. (5); Sibelius, Jean; 1800-luku; 1900-luku; säveltäjät; taidemusiikki; historia; elämäkerrat; henkilöhistoria; biografier; kompositörer; konstmusik; SIBELIUS; Suomi; Finland (4); Sibelius, Jean; säveltäjät; 1800-luku; 1900-luku; taidemusiikki; henkilöhistoria; Suomi (3)
+#> 8                                                                                                                                                                       Kansalliskirjasto, Arto (20); Anders-kirjastot, Kokkola (5); Åbo Akademin kirjasto, Digitoitu korttikatalogi (–1981) (5)
+#> 9                                                                                                                                                                                                                                             CD-sivut (5); Plus CD-lehti (3); Plus CD-sivut (3)
+#> 10                                                                                                                                                                                                                                                                                          <NA>
 ```

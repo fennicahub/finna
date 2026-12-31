@@ -49,16 +49,16 @@ A tibble containing the record IDs and their respective publishers.
 publishers <- search_publisher("sibelius", limit = 10)
 print(publishers)
 #> # A tibble: 10 × 2
-#>    id    Publisher               
-#>    <chr> <chr>                   
-#>  1 NA    Ondine                  
-#>  2 NA    Gummerus                
-#>  3 NA    Gummerus                
-#>  4 NA    Gummerus                
-#>  5 NA    Otava                   
-#>  6 NA    Albert Bonnier          
-#>  7 NA    Holger Schildts Förlag  
-#>  8 NA    Yale University Press   
-#>  9 NA    NA                      
-#> 10 NA    Sony Music Entertainment
+#>    id    Publisher              
+#>    <chr> <chr>                  
+#>  1 NA    Ondine                 
+#>  2 NA    Otava                  
+#>  3 NA    Oxford University Press
+#>  4 NA    Otava                  
+#>  5 NA    Gummerus               
+#>  6 NA    Otava                  
+#>  7 NA    NA                     
+#>  8 NA    NA                     
+#>  9 NA    Otava                  
+#> 10 NA    Holger Schildts Förlag 
 ```

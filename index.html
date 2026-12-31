@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Access the Finna API • finna</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Access the Finna API">
 <meta name="description" content="Provides functions to access and retrieve metadata from the Finna API &lt;https://api.finna.fi/&gt;, which aggregates content from Finnish archives, libraries, and museums.">
@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">finna</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,7 +45,12 @@
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
-<ul class="navbar-nav"></ul>
+<ul class="navbar-nav">
+<li class="nav-item"><form class="form-inline" role="search">
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
+</form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/fennicahub/finna/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+      </ul>
 </div>
 
 
@@ -79,7 +84,7 @@
 <p><strong>N.B</strong> In the search_finna() default limit of 100 records is being used. Specify ‘limit’ argument for more records.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Load the package</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fennicahub.github.io/finna/" class="external-link">finna</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fennicahub.github.io/finna/">finna</a></span><span class="op">)</span></span>
 <span><span class="co"># Perform a simple search and print a table</span></span>
 <span></span>
 <span><span class="va">record</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/search_finna.html">search_finna</a></span><span class="op">(</span><span class="st">"sibelius"</span><span class="op">)</span></span>
@@ -95,7 +100,7 @@
 <col width="10%">
 <col width="4%">
 </colgroup>
-<thead><tr class="header">
+<thead><tr>
 <th align="left">Title</th>
 <th align="left">Author</th>
 <th align="left">Year</th>
@@ -106,7 +111,7 @@
 <th align="left">Series</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Sibelius favourites: Sibelius collection</td>
 <td align="left">Sibelius</td>
 <td align="left">2001</td>
@@ -116,7 +121,7 @@
 <td align="left">Lapin</td>
 <td align="left">N/A</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">SIBELIUS</td>
 <td align="left">TAWASTSTJERNA</td>
 <td align="left">1997</td>
@@ -126,7 +131,7 @@
 <td align="left">Anders Chydenius</td>
 <td align="left">N/A</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Sibelius</td>
 <td align="left">TAWASTSTJERNA</td>
 <td align="left">1997</td>
@@ -136,7 +141,7 @@
 <td align="left">Anders Chydenius</td>
 <td align="left">N/A</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Sibelius</td>
 <td align="left">Lampila</td>
 <td align="left">1984</td>
@@ -146,7 +151,7 @@
 <td align="left">Helka-arkisto</td>
 <td align="left">N/A</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Sibelius</td>
 <td align="left">TAWASTSTJERNA</td>
 <td align="left">2003</td>
@@ -156,7 +161,7 @@
 <td align="left">Kansalliskirjasto</td>
 <td align="left">N/A</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Sibelius</td>
 <td align="left">Ringbom</td>
 <td align="left">1948</td>
@@ -183,7 +188,7 @@
 <col width="8%">
 <col width="5%">
 </colgroup>
-<thead><tr class="header">
+<thead><tr>
 <th align="left">Title</th>
 <th align="left">Author</th>
 <th align="left">Year</th>
@@ -194,7 +199,7 @@
 <th align="left">Series</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">He selvisivät sodasta</td>
 <td align="left">Kirves, Jenni, Werner Söderström</td>
 <td align="left">2024</td>
@@ -204,7 +209,7 @@
 <td align="left">Anders Chydenius</td>
 <td align="left">N/A</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Yli-ihmisiä ja traagisia kuolevaisia: esseitä ja kirjoituksia 1901-1945</td>
 <td align="left">Frosterus, Sigurd, Sarje Maaria</td>
 <td align="left">2024</td>
@@ -214,7 +219,7 @@
 <td align="left">Helka-arkisto</td>
 <td align="left">N/A</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Eero Järnefelt</td>
 <td align="left">Järnefelt, Eero, Selkokari</td>
 <td align="left">2024</td>
@@ -224,7 +229,7 @@
 <td align="left">Anders Chydenius</td>
 <td align="left">Ateneum</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Eero Järnefelt</td>
 <td align="left">Järnefelt, Eero, Selkokari</td>
 <td align="left">2024</td>
@@ -234,7 +239,7 @@
 <td align="left">Helle-kirjastot</td>
 <td align="left">Ateneum</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Eero Järnefelt</td>
 <td align="left">Järnefelt, Eero, Selkokari</td>
 <td align="left">2024</td>
@@ -244,7 +249,7 @@
 <td align="left">Helmet-kirjasto</td>
 <td align="left">Ateneum</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Solace</td>
 <td align="left">N/A</td>
 <td align="left">2024</td>

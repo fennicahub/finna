@@ -21,6 +21,7 @@ reliability for subsequent analysis and visualization.
 ### Example Usage
 
 ``` r
+
 library(finna)
 library(ggplot2)
 
@@ -36,26 +37,28 @@ print(refined_data)
     ##    Title                   Author Year  Language Formats Subjects Library Series
     ##    <chr>                   <chr>  <chr> <chr>    <chr>   <chr>    <chr>   <chr> 
     ##  1 Sibelius favourites : … Sibel… 2001  NA       Äänite… NA       Lapin … NA    
-    ##  2 Sibelius                Lampi… 1995  fin      Kirja,… Sibeliu… Anders… NA    
-    ##  3 Sibelius                Lampi… 1984  fin      Kirja,… Sibeliu… Anders… NA    
-    ##  4 Sibelius                Lampi… 1984  fin      Kirja,… Sibeliu… Blanka… NA    
-    ##  5 Sibelius                Tawas… 1997  fin      Kirja,… Sibeliu… Blanka… NA    
-    ##  6 Sibelius                Ringb… 1948  swe      Kirja,… Sibeliu… Lukki-… NA    
-    ##  7 Sibelius                Ringb… 1948  swe      Kirja,… Jean Si… Svensk… NA    
-    ##  8 Sibelius                Barne… 2007  eng      Kirja,… Sibeliu… Helmet… NA    
-    ##  9 Sibelius.               Ottaw… 1968  NA       Kirja,… NA       Åbo Ak… NA    
-    ## 10 Sibelius                Sibel… 2017  zxx      Äänite… NA       Keski-… NA    
+    ##  2 Sibelius                Ringb… 1948  fin      Kirja,… Sibeliu… Eepos-… NA    
+    ##  3 Sibelius                Gray,… 1931  eng      Kirja,… henkilö… Helka-… NA    
+    ##  4 Sibelius                Tawas… 2015  fin      Kirja,… Sibeliu… Anders… NA    
+    ##  5 Sibelius                Lampi… 2005  fin      Kirja,… säveltä… Helka-… NA    
+    ##  6 Sibelius                Downe… 1945  fin      Kirja,… Sibeliu… Tamper… NA    
+    ##  7 Sibelius                Häyry… 1996  fin      Kirja,… Sibeliu… Kansal… Levyt 
+    ##  8 Sibelius                Häyry… 1996  fin      Kirja,… Sibeliu… Kansal… Plus …
+    ##  9 Sibelius                Tawas… 1997  fin      Kirja,… Sibeliu… Kuopio… NA    
+    ## 10 Sibelius                Ringb… 1948  swe      Kirja,… Sibeliu… Anders… NA    
     ## # ℹ 90 more rows
 
 ### Visualizing Metadata Distribution
 
-The [`top_plot()`](../reference/top_plot.md) function can be used to
-visualize key metadata distributions, such as author frequency and
-yearly publication distribution.
+The
+[`top_plot()`](https://fennicahub.github.io/finna/reference/top_plot.md)
+function can be used to visualize key metadata distributions, such as
+author frequency and yearly publication distribution.
 
 #### **Author Distribution Analysis**
 
 ``` r
+
 # Retrieve and refine metadata
 sibelius_data <- search_finna("sibelius")
 refined_data <- refine_metadata(sibelius_data)
@@ -71,6 +74,7 @@ top_plot(refined_data$Author, field = "Author", ntop = 10, show.percentage = TRU
 #### **Yearly Publication Distribution**
 
 ``` r
+
 library(finna)
 
 # Retrieve and refine metadata
@@ -86,6 +90,8 @@ top_plot(refined_data$Year, field = "Year", ntop = 10, show.percentage = TRUE) +
 ![year_distribution](analyse_metadata_files/figure-html/unnamed-chunk-3-1.png)
 
 This vignette demonstrates how
-[`refine_metadata()`](../reference/refine_metadata.md) improves metadata
-usability, facilitating effective analysis and visualization using the
-[`top_plot()`](../reference/top_plot.md) function.
+[`refine_metadata()`](https://fennicahub.github.io/finna/reference/refine_metadata.md)
+improves metadata usability, facilitating effective analysis and
+visualization using the
+[`top_plot()`](https://fennicahub.github.io/finna/reference/top_plot.md)
+function.

@@ -13,12 +13,14 @@ libraries, and museums.
 Install the released version from CRAN:
 
 ``` r
+
 install.packages("finna")
 ```
 
 The devel version of finna can be installed from GitHub as follows:
 
 ``` r
+
 # Install finna if not already installed
 if (!requireNamespace("finna", quietly = TRUE)) {
   remotes::install_github("fennicahub/finna")
@@ -26,6 +28,7 @@ if (!requireNamespace("finna", quietly = TRUE)) {
 ```
 
 ``` r
+
 remotes::install_github("fennicahub/finna")
 ```
 
@@ -37,6 +40,7 @@ The basic functionality of finna can be explored as follows:
 used. Specify ‘limit’ argument for more records.
 
 ``` r
+
 # Load the package
 library(finna)
 # Perform a simple search and print a table
@@ -45,30 +49,31 @@ record <- search_finna("sibelius")
 head(record)
 ```
 
-| Title                                    | Author        | Year | Language | Formats        | Subjects          | Library           | Series |
-|:-----------------------------------------|:--------------|:-----|:---------|:---------------|:------------------|:------------------|:-------|
-| Sibelius favourites: Sibelius collection | Sibelius      | 2001 | N/A      | Äänite (audio) | Orkesterimusiikki | Lapin             | N/A    |
-| SIBELIUS                                 | TAWASTSTJERNA | 1997 | Finnish  | Kirja (book)   | SIBELIUS          | Anders Chydenius  | N/A    |
-| Sibelius                                 | TAWASTSTJERNA | 1997 | Finnish  | Kirja (book)   | Sibelius          | Anders Chydenius  | N/A    |
-| Sibelius                                 | Lampila       | 1984 | Finnish  | Kirja (book)   | Sibelius          | Helka-arkisto     | N/A    |
-| Sibelius                                 | TAWASTSTJERNA | 2003 | Finnish  | Kirja (book)   | Sibelius          | Kansalliskirjasto | N/A    |
-| Sibelius                                 | Ringbom       | 1948 | Finnish  | Kirja (book)   | Sibelius          | Kirkes            | N/A    |
+| Title | Author | Year | Language | Formats | Subjects | Library | Series |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| Sibelius favourites: Sibelius collection | Sibelius | 2001 | N/A | Äänite (audio) | Orkesterimusiikki | Lapin | N/A |
+| SIBELIUS | TAWASTSTJERNA | 1997 | Finnish | Kirja (book) | SIBELIUS | Anders Chydenius | N/A |
+| Sibelius | TAWASTSTJERNA | 1997 | Finnish | Kirja (book) | Sibelius | Anders Chydenius | N/A |
+| Sibelius | Lampila | 1984 | Finnish | Kirja (book) | Sibelius | Helka-arkisto | N/A |
+| Sibelius | TAWASTSTJERNA | 2003 | Finnish | Kirja (book) | Sibelius | Kansalliskirjasto | N/A |
+| Sibelius | Ringbom | 1948 | Finnish | Kirja (book) | Sibelius | Kirkes | N/A |
 
 To search all related in descending order
 
 ``` r
+
 record <- search_finna("sibelius", sort = "main_date_str des")
 head(record)
 ```
 
-| Title                                                                   | Author                           | Year | Language          | Formats        | Subjects     | Library          | Series  |
-|:------------------------------------------------------------------------|:---------------------------------|:-----|:------------------|:---------------|:-------------|:-----------------|:--------|
-| He selvisivät sodasta                                                   | Kirves, Jenni, Werner Söderström | 2024 | Finnish           | Kirja (book)   | Sotilaat     | Anders Chydenius | N/A     |
-| Yli-ihmisiä ja traagisia kuolevaisia: esseitä ja kirjoituksia 1901-1945 | Frosterus, Sigurd, Sarje Maaria  | 2024 | Finnish           | Kirja (book)   | Wagner, etc. | Helka-arkisto    | N/A     |
-| Eero Järnefelt                                                          | Järnefelt, Eero, Selkokari       | 2024 | Finnish           | Kirja (book)   | Järnefelt    | Anders Chydenius | Ateneum |
-| Eero Järnefelt                                                          | Järnefelt, Eero, Selkokari       | 2024 | Swedish           | Kirja (book)   | Järnefelt    | Helle-kirjastot  | Ateneum |
-| Eero Järnefelt                                                          | Järnefelt, Eero, Selkokari       | 2024 | English           | Kirja (book)   | Järnefelt    | Helmet-kirjasto  | Ateneum |
-| Solace                                                                  | N/A                              | 2024 | No language (zxx) | Äänite (audio) | N/A          | Anders Chydenius | N/A     |
+| Title | Author | Year | Language | Formats | Subjects | Library | Series |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| He selvisivät sodasta | Kirves, Jenni, Werner Söderström | 2024 | Finnish | Kirja (book) | Sotilaat | Anders Chydenius | N/A |
+| Yli-ihmisiä ja traagisia kuolevaisia: esseitä ja kirjoituksia 1901-1945 | Frosterus, Sigurd, Sarje Maaria | 2024 | Finnish | Kirja (book) | Wagner, etc. | Helka-arkisto | N/A |
+| Eero Järnefelt | Järnefelt, Eero, Selkokari | 2024 | Finnish | Kirja (book) | Järnefelt | Anders Chydenius | Ateneum |
+| Eero Järnefelt | Järnefelt, Eero, Selkokari | 2024 | Swedish | Kirja (book) | Järnefelt | Helle-kirjastot | Ateneum |
+| Eero Järnefelt | Järnefelt, Eero, Selkokari | 2024 | English | Kirja (book) | Järnefelt | Helmet-kirjasto | Ateneum |
+| Solace | N/A | 2024 | No language (zxx) | Äänite (audio) | N/A | Anders Chydenius | N/A |
 
 ## Case studies
 

@@ -24,6 +24,7 @@ The following example fetches data from the Viola collection for the
 year ranges: 0–1699, 1700–1799, and 1800–1899.
 
 ``` r
+
 library(finna)
 library(tidyverse)
 # Fetch records
@@ -41,18 +42,19 @@ results <- fetch_viola_records(
 print(nrow(results))
 ```
 
-    ## [1] 3313
+    ## [1] 35
 
 ``` r
+
 head(results)
 ```
 
     ## # A tibble: 6 × 10
     ##   id    Title Author Year  Language Formats Subjects Library Series last_indexed
     ##   <chr> <chr> <chr>  <chr> <chr>    <chr>   <chr>    <chr>   <chr>  <chr>       
-    ## 1 fikk… Libe… NA     1550  lat      Nuotti  arkisto… Kansal… NA     NA          
-    ## 2 fikk… Libe… NA     1518  lat      Nuotti  arkisto… Kansal… NA     NA          
-    ## 3 fikk… Demo  NA     NA    zxx      Äänite… NA       Kansal… NA     NA          
+    ## 1 fikk… Code… Rhegi… 1540  fin      Teksti… messu (… Kansal… NA     NA          
+    ## 2 fikk… Libe… NA     1550  lat      Nuotti  arkisto… Kansal… NA     NA          
+    ## 3 fikk… Libe… NA     1518  lat      Nuotti  arkisto… Kansal… NA     NA          
     ## 4 fikk… Een … Palm,… 1678  swe      Nuotti  1678; t… Kansal… NA     NA          
     ## 5 fikk… [Ant… NA     1608  lat      Nuotti  arkisto… Kansal… NA     NA          
     ## 6 fikk… [Zac… NA     1676  swe      Nuotti  Collian… Kansal… NA     NA
@@ -62,7 +64,9 @@ head(results)
 You can also fetch records missing the `main_date_str` field:
 
 ``` r
+
 # Fetch undated records
+library(finna)
 undated_records <- search_finna(
   query = "*",
   filters = c('collection:"VIO"', '-main_date_str:*'),
@@ -73,29 +77,16 @@ undated_records <- search_finna(
 print(undated_records)
 ```
 
-    ## # A tibble: 2,473 × 10
-    ##    id             Title    Author Year  Language Formats Subjects Library Series
-    ##    <chr>          <chr>    <chr>  <chr> <chr>    <chr>   <chr>    <chr>   <chr> 
-    ##  1 fikka.2834441  Graduale NA     NA    lat      Kirja,… arkisto… Kansal… NA    
-    ##  2 fikka.2834442  Antipho… NA     NA    lat      Kirja,… arkisto… Kansal… NA    
-    ##  3 fikka.1030650  [Antiph… NA     NA    lat      Teksti… arkisto… Kansal… NA    
-    ##  4 fikka.1041233  [Antiph… NA     NA    lat      Teksti… arkisto… Kansal… NA    
-    ##  5 fikka.1041339  [Antiph… NA     NA    lat      Teksti… arkisto… Kansal… NA    
-    ##  6 fikka.5207343  [Gradua… NA     NA    fin      Nuotti  arkisto… Kansal… NA    
-    ##  7 jykdok.1827911 Sotiemm… NA     NA    fin      Äänite… NA       Jyväsk… NA    
-    ##  8 fikka.4941590  Demo     NA     NA    zxx      Äänite… NA       Kansal… NA    
-    ##  9 fikka.4941603  Boogie … NA     NA    zxx      Äänite… NA       Kansal… NA    
-    ## 10 fikka.4941825  Close-up NA     NA    zxx      Äänite… NA       Kansal… NA    
-    ## # ℹ 2,463 more rows
-    ## # ℹ 1 more variable: last_indexed <chr>
+    ## NULL
 
 To fetch the whole data using batches of years we can use the
-[`fetch_viola_records()`](../reference/fetch_viola_records.md) function
-as which provides all the viola data in the given interval including the
-`NA` dates and hidden parts
+[`fetch_viola_records()`](https://fennicahub.github.io/finna/reference/fetch_viola_records.md)
+function as which provides all the viola data in the given interval
+including the `NA` dates and hidden parts
 
 ``` r
-results <- fetch_viola_records(
+
+result <- fetch_viola_records(
     base_query = "*",
     base_filters = c('collection:"VIO"'), # Filters for the Viola collection
     year_ranges = list(c(0,1699)),           # Year ranges to query
@@ -104,16 +95,16 @@ results <- fetch_viola_records(
     total_limit = Inf,                 # Overall record limit
     delay_after_query = 3                # Delay between API calls
 )
-result <- head(results)
+result <- head(result)
 print(result)
 ```
 
     ## # A tibble: 6 × 10
     ##   id    Title Author Year  Language Formats Subjects Library Series last_indexed
     ##   <chr> <chr> <chr>  <chr> <chr>    <chr>   <chr>    <chr>   <chr>  <chr>       
-    ## 1 fikk… Libe… NA     1550  lat      Nuotti  arkisto… Kansal… NA     NA          
-    ## 2 fikk… Libe… NA     1518  lat      Nuotti  arkisto… Kansal… NA     NA          
-    ## 3 fikk… Demo  NA     NA    zxx      Äänite… NA       Kansal… NA     NA          
+    ## 1 fikk… Code… Rhegi… 1540  fin      Teksti… messu (… Kansal… NA     NA          
+    ## 2 fikk… Libe… NA     1550  lat      Nuotti  arkisto… Kansal… NA     NA          
+    ## 3 fikk… Libe… NA     1518  lat      Nuotti  arkisto… Kansal… NA     NA          
     ## 4 fikk… Een … Palm,… 1678  swe      Nuotti  1678; t… Kansal… NA     NA          
     ## 5 fikk… [Ant… NA     1608  lat      Nuotti  arkisto… Kansal… NA     NA          
     ## 6 fikk… [Zac… NA     1676  swe      Nuotti  Collian… Kansal… NA     NA
@@ -139,6 +130,7 @@ year_ranges = list(c(0,1699),c(1700,1799),c(1800,1899),),
 Here is the example code for the whole data.
 
 ``` r
+
 fetch_viola_records(
     base_query = "*",
     base_filters = c('collection:"VIO"', "finna.include_hidden_parts:1"),
@@ -171,6 +163,7 @@ and plotting functions.
 #### Author Distribution
 
 ``` r
+
 library(finna)
 library(ggplot2)
 
@@ -183,3 +176,27 @@ top_plot(refined_data$Author, field = "Author", ntop = 10, show.percentage = TRU
 
 ![viola author
 distribution](viola_collections_files/figure-html/unnamed-chunk-5-1.png)
+
+## Load viola subset
+
+``` r
+
+viola_collection <- readRDS(
+  system.file(
+    "extras",
+    "viola_collection.rds",
+    package = "finna"
+  )
+)
+head(viola_collection)
+```
+
+    ## # A tibble: 6 × 10
+    ##   id    Title Author Year  Language Formats Subjects Library Series last_indexed
+    ##   <chr> <chr> <chr>  <chr> <chr>    <chr>   <chr>    <chr>   <chr>  <chr>       
+    ## 1 fikk… Demo  NA     NA    zxx      Äänite… NA       Kansal… NA     NA          
+    ## 2 fikk… Een … Palm,… 1678  swe      Nuotti  1678; t… Kansal… NA     NA          
+    ## 3 fikk… [Ant… NA     1608  lat      Nuotti  arkisto… Kansal… NA     NA          
+    ## 4 fikk… [Zac… NA     1676  swe      Nuotti  Collian… Kansal… NA     NA          
+    ## 5 fikk… [Gra… NA     1616  fin      Nuotti  arkisto… Kansal… NA     NA          
+    ## 6 fikk… [Kor… NA     1679  lat      Nuotti  arkisto… Kansal… NA     NA

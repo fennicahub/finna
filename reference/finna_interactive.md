@@ -15,5 +15,6 @@ A dataframe containing the selected dataset or downloaded data.
 
 ## See also
 
-[`search_finna()`](search_finna.md), [`fetch_finna()`](fetch_finna.md),
-[`finna_cite()`](finna_cite.md)
+[`search_finna()`](https://fennicahub.github.io/finna/reference/search_finna.md),
+[`fetch_finna()`](https://fennicahub.github.io/finna/reference/fetch_finna.md),
+[`finna_cite()`](https://fennicahub.github.io/finna/reference/finna_cite.md)

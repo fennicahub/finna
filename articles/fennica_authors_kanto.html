@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Fennica Authors in Kanto • finna</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fennica Authors in Kanto">
 </head>
@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">finna</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,7 +43,12 @@
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
-<ul class="navbar-nav"></ul>
+<ul class="navbar-nav">
+<li class="nav-item"><form class="form-inline" role="search">
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
+</form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/fennicahub/finna/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+      </ul>
 </div>
 
 
@@ -59,12 +64,22 @@
       <h1>Fennica Authors in Kanto</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/fennicahub/finna/blob/main/vignettes/articles/fennica_authors_kanto.Rmd" class="external-link"><code>vignettes/articles/fennica_authors_kanto.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/fennicahub/finna/blob/HEAD/vignettes/articles/fennica_authors_kanto.Rmd" class="external-link"><code>vignettes/articles/fennica_authors_kanto.Rmd</code></a></small>
       <div class="d-none name"><code>fennica_authors_kanto.Rmd</code></div>
     </div>
 
     
     
+<div class="section level3">
+<h3 id="acknowledgements">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements"></a>
+</h3>
+<p>This work was supported by the <a href="https://www.kielipankki.fi/fin-clariah/" class="external-link">FIN-CLARIAH</a> project,
+funded by the Research Council of Finland. This vignette contributes to
+the project’s efforts to demonstrate data denoising through multi-table
+integration by combining bibliographic records from Fennica with author
+authority data from Finto (KANTO) to improve the consistency,
+completeness, and reliability of author metadata.</p>
+</div>
 <div class="section level3">
 <h3 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h3>
@@ -77,14 +92,14 @@ function helps enrich metadata for bibliographic records.</p>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"devtools"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
-<span>  <span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"fennicahub/finto"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span>, force <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"fennicahub/finto"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span>, force <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>After downloading the package we select the columns <code>id</code>,
 <code>Title</code>, <code>Author</code>, <code>Name_100a</code>
 <code>Code_1000</code> <code>Code_7000</code>
 <code>Code_7001</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fennicahub.github.io/finna/" class="external-link">finna</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fennicahub.github.io/finna/">finna</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fennicahub.github.io/finto/" class="external-link">finto</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://stringr.tidyverse.org" class="external-link">stringr</a></span><span class="op">)</span></span>
@@ -795,67 +810,71 @@ extra many columns including the profession related information.</p>
 <col width="0%">
 <col width="6%">
 <col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="2%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="5%">
-<col width="0%">
-<col width="0%">
-<col width="2%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="3%">
-<col width="1%">
-<col width="3%">
-<col width="0%">
-<col width="1%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="5%">
-<col width="1%">
-<col width="1%">
-<col width="1%">
-<col width="6%">
-<col width="1%">
-<col width="2%">
-<col width="1%">
-<col width="1%">
-<col width="1%">
-<col width="1%">
 <col width="4%">
-<col width="8%">
+<col width="0%">
+<col width="2%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="5%">
+<col width="0%">
+<col width="0%">
+<col width="2%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="3%">
+<col width="1%">
+<col width="3%">
+<col width="1%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="4%">
+<col width="1%">
+<col width="1%">
+<col width="1%">
+<col width="2%">
+<col width="1%">
+<col width="3%">
+<col width="1%">
+<col width="1%">
+<col width="1%">
+<col width="1%">
+<col width="3%">
+<col width="7%">
+<col width="1%">
+<col width="1%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
 <col width="1%">
 <col width="0%">
 <col width="1%">
 <col width="0%">
 <col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="0%">
-<col width="1%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">author_ID</th>
@@ -928,6 +947,10 @@ extra many columns including the profession related information.</p>
 <th align="right">placeAssociatedWithPerson_lat</th>
 <th align="right">placeAssociatedWithPerson_long</th>
 <th align="left">relatedPersonOfPerson_prefLabel</th>
+<th align="left">title_label</th>
+<th align="left">fieldOfActivityOfPerson_label</th>
+<th align="left">relatedPerson_label</th>
+<th align="left">language_label</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -941,7 +964,7 @@ extra many columns including the profession related information.</p>
 <td align="left">NA</td>
 <td align="left">Malot, Hector Henri</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Hector Henri Malot, Hector Malot</td>
 <td align="left">Malot, Hector</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -966,7 +989,7 @@ extra many columns including the profession related information.</p>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1999-02-11</td>
-<td align="left">2020-11-07T15:55:56</td>
+<td align="left">2026-12-04T19:03:28+02:00</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -1003,6 +1026,10 @@ extra many columns including the profession related information.</p>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="even">
@@ -1022,7 +1049,9 @@ Malmberg, Wilh., 1854-1922; Malmberg, Wilhelm, 1854-1922</td>
 Malmberg, Wilh., 1854-1922; Malmberg, Wilhelm, 1854-1922; Malmivaara,
 Wilh., 1854-1922; Malmivaara, Vilmos, 1854-1922</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Wilh. Malmivaara, Wilhelmi Malmivaara, Vilhelmi
+Malmivaara, Vilhelmi Malmiwaara, Wilhelmi Malmiwaara, Wilhelm Malmberg,
+Wilh. Malmberg, Vilh. Malmberg, Vilmos Malmivaara</td>
 <td align="left">Malmivaara, Wilhelmi, 1854-1922</td>
 <td align="left">Nimi vuoteen 1900: Wilhelm Malmberg, Täydellinen nimi:
 Wilhelmi Malmivaara, Vuodesta 1900 Malmivaara</td>
@@ -1044,42 +1073,39 @@ Wilhelmi Malmivaara, Vuodesta 1900 Malmivaara</td>
 <td align="left">
 <a href="http://www.yso.fi/onto/yso/p8113" class="external-link uri">http://www.yso.fi/onto/yso/p8113</a>, <a href="http://www.yso.fi/onto/yso/p454" class="external-link uri">http://www.yso.fi/onto/yso/p454</a>, <a href="http://www.yso.fi/onto/yso/p1808" class="external-link uri">http://www.yso.fi/onto/yso/p1808</a>, <a href="http://www.yso.fi/onto/yso/p3830" class="external-link uri">http://www.yso.fi/onto/yso/p3830</a>
 </td>
-<td align="left">
-<a href="http://isni.org/isni/0000000466883328" class="external-link uri">http://isni.org/isni/0000000466883328</a>, Asteri ID:
-000069536</td>
+<td align="left">Asteri ID: 000069536, <a href="http://isni.org/isni/0000000466883328" class="external-link uri">http://isni.org/isni/0000000466883328</a>
+</td>
 <td align="left">Kansallisbiografia, katsottu 25.9.2014,
 <a href="https://fi.wikipedia.org/wiki/Wilhelmi_Malmivaara" class="external-link">Wikipedia</a>,
 katsottu 3.5.2019</td>
-<td align="left">NA</td>
 <td align="left"><a href="http://urn.fi/urn:nbn:fi:sks-kbg-006242" class="external-link uri">http://urn.fi/urn:nbn:fi:sks-kbg-006242</a></td>
+<td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1994-11-13</td>
-<td align="left">2025-03-03T10:09:23</td>
+<td align="left">2026-12-06T18:47:58+02:00</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2518" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2518</a>
 </td>
 <td align="left">poet, priest, member of parliament</td>
 <td align="left">runoilija, pappi, kansanedustaja</td>
 <td align="left">diktare, präst, riksdagsledamot</td>
-<td align="left">poets, skalder, lyriker, runoilijat, poeter, lyyrikot,
-papit, pastors, pastorit, präster, clergymen, pastorer, priests,
-minister, riksdagsmän, riksdagsledamöter, members of parliament,
-kansanedustajat, riksdagskvinnor</td>
+<td align="left">lyyrikko, lyriker, poet, skald, clergyman, pastori,
+pastor, pastor, minister, riksdagsman, riksdagskvinna</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:mts" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts</a>:</td>
 <td align="left">
-<a href="http://urn.fi/URN:NBN:fi:au:mts:m3004" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3004</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2671" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2671</a>
+<a href="http://urn.fi/URN:NBN:fi:au:mts:m3004" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3004</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2671" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2671</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2332" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2332</a>
 </td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">2018-11-01</td>
-<td align="left">2024-08-27</td>
+<td align="left">NA</td>
 <td align="left">
 <a href="http://www.yso.fi/onto/yso/p3490" class="external-link uri">http://www.yso.fi/onto/yso/p3490</a>, <a href="http://www.yso.fi/onto/yso/p5468" class="external-link uri">http://www.yso.fi/onto/yso/p5468</a>, <a href="http://www.yso.fi/onto/yso/p1520" class="external-link uri">http://www.yso.fi/onto/yso/p1520</a>
 </td>
 <td align="left">ALLFO-term, YSO-termi, Nationell RDA-term, Kansallinen
-RDA-termi, Kansallinen RDA-termi, ALLFO-term, YSO-termi, Nationell
+RDA-termi, ALLFO-term, Kansallinen RDA-termi, YSO-termi, Nationell
 RDA-term, ALLFO-term, Nationell RDA-term, YSO-termi, Kansallinen
 RDA-termi</td>
 <td align="left">RDF/XML, TURTLE, JSON-LD</td>
@@ -1088,13 +1114,13 @@ RDA-termi</td>
 <td align="left">Lapua</td>
 <td align="left">Lapua</td>
 <td align="left">Lappo</td>
-<td align="right">62.97017</td>
-<td align="right">23.00757</td>
+<td align="right">62.97046</td>
+<td align="right">23.00803</td>
 <td align="left">Lapua</td>
 <td align="left">Lapua</td>
 <td align="left">Lappo</td>
-<td align="right">62.97017</td>
-<td align="right">23.00757</td>
+<td align="right">62.97046</td>
+<td align="right">23.00803</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -1106,6 +1132,10 @@ RDA-termi</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">literature, politics, music, theology</td>
+<td align="left">NA</td>
+<td align="left">Finnish</td>
 </tr>
 <tr class="odd">
 <td align="left">000077783</td>
@@ -1118,7 +1148,7 @@ RDA-termi</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Pekka Skinnari</td>
 <td align="left">Skinnari, Pekka</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -1135,16 +1165,15 @@ RDA-termi</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left"><a href="http://www.yso.fi/onto/yso/p26592" class="external-link uri">http://www.yso.fi/onto/yso/p26592</a></td>
-<td align="left">
-<a href="http://isni.org/isni/0000000484469606" class="external-link uri">http://isni.org/isni/0000000484469606</a>, Asteri ID:
-000077783</td>
+<td align="left">Asteri ID: 000077783, <a href="http://isni.org/isni/0000000484469606" class="external-link uri">http://isni.org/isni/0000000484469606</a>
+</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1993-05-07</td>
-<td align="left">2020-11-08T15:48:32</td>
+<td align="left">2026-12-07T01:48:13+02:00</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -1181,6 +1210,10 @@ RDA-termi</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">computer programmes</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="even">
@@ -1197,7 +1230,8 @@ Louhivuori, Oskari Wilho, 1884-1953</td>
 <td align="left">Louhivuori, O. V., 1884-1953; O. W. L., 1884-1953;
 Louhivuori, Oskari Wilho, 1884-1953</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Oskari Wilho Louhivuori, O. W. Louhivuori, O. V.
+Louhivuori</td>
 <td align="left">Louhivuori, O. W., 1884-1953</td>
 <td align="left">Todellinen nimi: O. (Oskari) W. (Wilho) Louhivuori</td>
 <td align="left">1884</td>
@@ -1216,29 +1250,27 @@ Louhivuori, Oskari Wilho, 1884-1953</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
-<td align="left">
-<a href="http://isni.org/isni/0000000396359255" class="external-link uri">http://isni.org/isni/0000000396359255</a>, Asteri ID:
-000084960</td>
-<td align="left">NA</td>
+<td align="left">Asteri ID: 000084960, <a href="http://isni.org/isni/0000000396359255" class="external-link uri">http://isni.org/isni/0000000396359255</a>
+</td>
 <td align="left">NA</td>
 <td align="left"><a href="http://urn.fi/urn:nbn:fi:sks-kbg-000907" class="external-link uri">http://urn.fi/urn:nbn:fi:sks-kbg-000907</a></td>
+<td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1995-10-09</td>
-<td align="left">2025-02-19T18:34:17</td>
+<td align="left">2026-12-04T06:55:37+02:00</td>
 <td align="left"><a href="http://urn.fi/URN:NBN:fi:au:mts:m2612" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2612</a></td>
 <td align="left">economist</td>
 <td align="left">taloustieteilijä</td>
 <td align="left">nationalekonom</td>
-<td align="left">nationalekonomer, economists, ekonomister, ekonomistit,
-taloustieteilijät</td>
+<td align="left">ekonomist, ekonomisti</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:mts" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts</a>:</td>
-<td align="left">NA</td>
+<td align="left"><a href="http://urn.fi/URN:NBN:fi:au:mts:m2332" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2332</a></td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">2018-11-01</td>
-<td align="left">2024-08-27</td>
+<td align="left">NA</td>
 <td align="left"><a href="http://www.yso.fi/onto/yso/p20003" class="external-link uri">http://www.yso.fi/onto/yso/p20003</a></td>
 <td align="left">ALLFO-term, YSO-termi, Nationell RDA-term, Kansallinen
 RDA-termi</td>
@@ -1266,6 +1298,10 @@ RDA-termi</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">Vakuutusmies, 1884-1953, V., 1884-1953</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="odd">
 <td align="left">000085939</td>
@@ -1279,7 +1315,7 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="left">Manner, Antero Viktor</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Viktor Manner, Antero Viktor Manner</td>
 <td align="left">Manner, Viktor</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -1303,7 +1339,7 @@ skos:Concept</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1999-02-11</td>
-<td align="left">2020-11-08T16:21:48</td>
+<td align="left">2026-12-07T05:56:55+02:00</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -1340,6 +1376,10 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="even">
@@ -1353,7 +1393,7 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="left">Rautell, Emil Frithiof</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Emil Frithiof Rautell</td>
 <td align="left">Monisti</td>
 <td align="left">Todellinen nimi: Emil Frithiof Rautell</td>
 <td align="left">NA</td>
@@ -1370,16 +1410,15 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
-<td align="left">
-<a href="http://isni.org/isni/0000000484580101" class="external-link uri">http://isni.org/isni/0000000484580101</a>, Asteri ID:
-000090724</td>
+<td align="left">Asteri ID: 000090724, <a href="http://isni.org/isni/0000000484580101" class="external-link uri">http://isni.org/isni/0000000484580101</a>
+</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1999-03-01</td>
-<td align="left">2021-11-19T15:23:48</td>
+<td align="left">2026-12-08T05:47:25+02:00</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -1416,13 +1455,18 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="odd">
 <td align="left">000101747</td>
 <td align="left"><a href="http://urn.fi/URN:NBN:fi:au:finaf:000101747" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf:000101747</a></td>
-<td align="left">skos:Concept, <a href="http://rdaregistry.info/Elements/c/C10004" class="external-link uri">http://rdaregistry.info/Elements/c/C10004</a>
-</td>
+<td align="left">
+<a href="http://rdaregistry.info/Elements/c/C10004" class="external-link uri">http://rdaregistry.info/Elements/c/C10004</a>,
+skos:Concept</td>
 <td align="left">Malmivaara, Väinö, 1879-1958</td>
 <td align="left">Malmberg, Väinö Rafael, 1879-1958; Malmivaara, Väinö
 Rafael, 1879-1958; Malmiwaara, Väinö, 1879-1958</td>
@@ -1431,7 +1475,8 @@ Rafael, 1879-1958; Malmiwaara, Väinö, 1879-1958</td>
 <td align="left">Malmiwaara, Väinö, 1879-1958; Malmberg, Väinö Rafael,
 1879-1958; Malmivaara, Väinö Rafael, 1879-1958</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Väinö Malmivaara, Väinö Rafael Malmivaara, Väinö Rafael
+Malmberg, Väinö Malmiwaara</td>
 <td align="left">Malmivaara, Väinö, 1879-1958</td>
 <td align="left">Nimi vuoteen 1906: Väinö Rafael Malmberg, Täydellinen
 nimi: Väinö Rafael Malmivaara</td>
@@ -1440,7 +1485,7 @@ nimi: Väinö Rafael Malmivaara</td>
 <td align="left"><a href="http://www.yso.fi/onto/yso/p105744" class="external-link uri">http://www.yso.fi/onto/yso/p105744</a></td>
 <td align="left"><a href="http://www.yso.fi/onto/yso/p105744" class="external-link uri">http://www.yso.fi/onto/yso/p105744</a></td>
 <td align="left">
-<a href="http://urn.fi/URN:NBN:fi:au:mts:m2770" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2770</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2413" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2413</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2638" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2638</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>
+<a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2638" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2638</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2413" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2413</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2770" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2770</a>
 </td>
 <td align="left"><a href="http://lexvo.org/id/iso639-3/fin" class="external-link uri">http://lexvo.org/id/iso639-3/fin</a></td>
 <td align="left">NA</td>
@@ -1451,51 +1496,47 @@ nimi: Väinö Rafael Malmivaara</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">
-<a href="http://www.yso.fi/onto/yso/p8113" class="external-link uri">http://www.yso.fi/onto/yso/p8113</a>, <a href="http://www.yso.fi/onto/yso/p1808" class="external-link uri">http://www.yso.fi/onto/yso/p1808</a>, <a href="http://www.yso.fi/onto/yso/p15623" class="external-link uri">http://www.yso.fi/onto/yso/p15623</a>, <a href="http://www.yso.fi/onto/yso/p3830" class="external-link uri">http://www.yso.fi/onto/yso/p3830</a>
+<a href="http://www.yso.fi/onto/yso/p8113" class="external-link uri">http://www.yso.fi/onto/yso/p8113</a>, <a href="http://www.yso.fi/onto/yso/p1808" class="external-link uri">http://www.yso.fi/onto/yso/p1808</a>, <a href="http://www.yso.fi/onto/yso/p3830" class="external-link uri">http://www.yso.fi/onto/yso/p3830</a>, <a href="http://www.yso.fi/onto/yso/p15623" class="external-link uri">http://www.yso.fi/onto/yso/p15623</a>
 </td>
 <td align="left">Asteri ID: 000101747, <a href="http://isni.org/isni/0000000013604445" class="external-link uri">http://isni.org/isni/0000000013604445</a>
 </td>
 <td align="left">
 <a href="https://fi.wikipedia.org/wiki/V%C3%A4in%C3%B6_Malmivaara" class="external-link">Wikipedia</a>,
 katsottu 3.5.2019, Kansallisbiografia, katsottu 25.9.2014</td>
-<td align="left">NA</td>
 <td align="left"><a href="http://urn.fi/urn:nbn:fi:sks-kbg-003057" class="external-link uri">http://urn.fi/urn:nbn:fi:sks-kbg-003057</a></td>
+<td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1994-11-13</td>
-<td align="left">2023-04-20T12:29:27</td>
+<td align="left">2026-12-11T00:35:21+02:00</td>
 <td align="left">
-<a href="http://urn.fi/URN:NBN:fi:au:mts:m2770" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2770</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2413" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2413</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2638" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2638</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>
+<a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2638" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2638</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2413" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2413</a>
 </td>
-<td align="left">nonfiction writer, poet, bishop, priest</td>
-<td align="left">tietokirjailija, opettaja, runoilija, piispa,
-pappi</td>
-<td align="left">fackboksförfattare, lärare, diktare, biskop, präst</td>
-<td align="left">tietokirjailijat, nonfiction writers, non-fiction
-writers, opettaja (ammatti), lärare (yrke), poets, skalder, lyriker,
-runoilijat, poeter, lyyrikot, bishops, biskopar, piispat, papit,
-pastors, pastorit, präster, clergymen, pastorer, priests, minister</td>
+<td align="left">poet, bishop, priest</td>
+<td align="left">runoilija, piispa, pappi, opettaja</td>
+<td align="left">diktare, biskop, präst, lärare</td>
+<td align="left">lyyrikko, lyriker, poet, skald, clergyman, pastori,
+pastor, pastor, minister, opettaja (ammatti), lärare (yrke)</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:mts" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts</a>:</td>
 <td align="left">
-<a href="http://urn.fi/URN:NBN:fi:au:mts:m3004" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3004</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2671" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2671</a>
+<a href="http://urn.fi/URN:NBN:fi:au:mts:m3004" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3004</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2671" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2671</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2332" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2332</a>
 </td>
 <td align="left"><a href="http://urn.fi/URN:NBN:fi:au:mts:m2901" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2901</a></td>
 <td align="left">NA</td>
 <td align="left">2018-11-01</td>
-<td align="left">2024-08-27</td>
+<td align="left">NA</td>
 <td align="left">
-<a href="http://www.yso.fi/onto/yso/p5081" class="external-link uri">http://www.yso.fi/onto/yso/p5081</a>, <a href="http://www.yso.fi/onto/yso/p1117" class="external-link uri">http://www.yso.fi/onto/yso/p1117</a>, <a href="http://www.yso.fi/onto/yso/p3490" class="external-link uri">http://www.yso.fi/onto/yso/p3490</a>, <a href="http://www.yso.fi/onto/yso/p5769" class="external-link uri">http://www.yso.fi/onto/yso/p5769</a>, <a href="http://www.yso.fi/onto/yso/p5468" class="external-link uri">http://www.yso.fi/onto/yso/p5468</a>
+<a href="http://www.yso.fi/onto/yso/p3490" class="external-link uri">http://www.yso.fi/onto/yso/p3490</a>, <a href="http://www.yso.fi/onto/yso/p5769" class="external-link uri">http://www.yso.fi/onto/yso/p5769</a>, <a href="http://www.yso.fi/onto/yso/p5468" class="external-link uri">http://www.yso.fi/onto/yso/p5468</a>, <a href="http://www.yso.fi/onto/yso/p1117" class="external-link uri">http://www.yso.fi/onto/yso/p1117</a>
 </td>
-<td align="left">Nationell RDA-term, Kansallinen RDA-termi, ALLFO-term,
-YSO-termi, YSO-termi, Nationell RDA-term, ALLFO-term, Kansallinen
-RDA-termi, ALLFO-term, YSO-termi, Nationell RDA-term, Kansallinen
+<td align="left">ALLFO-term, YSO-termi, Nationell RDA-term, Kansallinen
 RDA-termi, Kansallinen RDA-termi, Nationell RDA-term, ALLFO-term,
-YSO-termi, Kansallinen RDA-termi, ALLFO-term, YSO-termi, Nationell
-RDA-term</td>
+YSO-termi, ALLFO-term, Kansallinen RDA-termi, YSO-termi, Nationell
+RDA-term, YSO-termi, Nationell RDA-term, ALLFO-term, Kansallinen
+RDA-termi</td>
 <td align="left">RDF/XML, TURTLE, JSON-LD</td>
-<td align="left">NA</td>
-<td align="left">nonfiction writer, NA, poet, bishop, priest</td>
+<td align="left"><a href="http://urn.fi/URN:NBN:fi:au:mts:m2770" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2770</a></td>
+<td align="left">poet, bishop, priest, NA, NA</td>
 <td align="left">Kiuruvesi</td>
 <td align="left">Kiuruvesi</td>
 <td align="left">Kiuruvesi</td>
@@ -1517,6 +1558,10 @@ RDA-term</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">literature, music, theology, teaching sector</td>
+<td align="left">NA</td>
+<td align="left">Finnish</td>
 </tr>
 </tbody>
 </table>
@@ -1552,7 +1597,7 @@ as <code>authorID</code>.</p></li>
 <span></span>
 <span><span class="co"># Display the merged result</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">merged_data</span>, caption <span class="op">=</span> <span class="st">"Merged Fennica + KANTO Data"</span><span class="op">)</span></span></code></pre></div>
-<table class="table">
+<table style="width:100%;" class="table">
 <caption>Merged Fennica + KANTO Data</caption>
 <colgroup>
 <col width="0%">
@@ -1592,7 +1637,7 @@ as <code>authorID</code>.</p></li>
 <col width="0%">
 <col width="4%">
 <col width="0%">
-<col width="0%">
+<col width="3%">
 <col width="0%">
 <col width="1%">
 <col width="0%">
@@ -1616,19 +1661,23 @@ as <code>authorID</code>.</p></li>
 <col width="0%">
 <col width="0%">
 <col width="0%">
-<col width="3%">
+<col width="2%">
 <col width="0%">
 <col width="0%">
 <col width="0%">
+<col width="2%">
+<col width="0%">
+<col width="2%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="0%">
+<col width="2%">
 <col width="4%">
 <col width="0%">
-<col width="1%">
 <col width="0%">
 <col width="0%">
 <col width="0%">
-<col width="0%">
-<col width="3%">
-<col width="6%">
 <col width="0%">
 <col width="0%">
 <col width="0%">
@@ -1753,6 +1802,10 @@ as <code>authorID</code>.</p></li>
 <th align="right">placeAssociatedWithPerson_lat</th>
 <th align="right">placeAssociatedWithPerson_long</th>
 <th align="left">relatedPersonOfPerson_prefLabel</th>
+<th align="left">title_label</th>
+<th align="left">fieldOfActivityOfPerson_label</th>
+<th align="left">relatedPerson_label</th>
+<th align="left">language_label</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -1855,6 +1908,10 @@ maastokartta.|Maastotäydennys 1996.</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="even">
 <td align="left">000864207</td>
@@ -1956,6 +2013,10 @@ lappmark /</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="odd">
 <td align="left">000864209</td>
@@ -2055,6 +2116,10 @@ lappmark /</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="even">
@@ -2156,6 +2221,10 @@ lappmark /</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="odd">
 <td align="left">000864211</td>
@@ -2202,7 +2271,9 @@ Malmberg, Wilh., 1854-1922; Malmberg, Wilhelm, 1854-1922</td>
 Malmberg, Wilh., 1854-1922; Malmberg, Wilhelm, 1854-1922; Malmivaara,
 Wilh., 1854-1922; Malmivaara, Vilmos, 1854-1922</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Wilh. Malmivaara, Wilhelmi Malmivaara, Vilhelmi
+Malmivaara, Vilhelmi Malmiwaara, Wilhelmi Malmiwaara, Wilhelm Malmberg,
+Wilh. Malmberg, Vilh. Malmberg, Vilmos Malmivaara</td>
 <td align="left">Malmivaara, Wilhelmi, 1854-1922</td>
 <td align="left">Nimi vuoteen 1900: Wilhelm Malmberg, Täydellinen nimi:
 Wilhelmi Malmivaara, Vuodesta 1900 Malmivaara</td>
@@ -2224,42 +2295,39 @@ Wilhelmi Malmivaara, Vuodesta 1900 Malmivaara</td>
 <td align="left">
 <a href="http://www.yso.fi/onto/yso/p8113" class="external-link uri">http://www.yso.fi/onto/yso/p8113</a>, <a href="http://www.yso.fi/onto/yso/p454" class="external-link uri">http://www.yso.fi/onto/yso/p454</a>, <a href="http://www.yso.fi/onto/yso/p1808" class="external-link uri">http://www.yso.fi/onto/yso/p1808</a>, <a href="http://www.yso.fi/onto/yso/p3830" class="external-link uri">http://www.yso.fi/onto/yso/p3830</a>
 </td>
-<td align="left">
-<a href="http://isni.org/isni/0000000466883328" class="external-link uri">http://isni.org/isni/0000000466883328</a>, Asteri ID:
-000069536</td>
+<td align="left">Asteri ID: 000069536, <a href="http://isni.org/isni/0000000466883328" class="external-link uri">http://isni.org/isni/0000000466883328</a>
+</td>
 <td align="left">Kansallisbiografia, katsottu 25.9.2014,
 <a href="https://fi.wikipedia.org/wiki/Wilhelmi_Malmivaara" class="external-link">Wikipedia</a>,
 katsottu 3.5.2019</td>
-<td align="left">NA</td>
 <td align="left"><a href="http://urn.fi/urn:nbn:fi:sks-kbg-006242" class="external-link uri">http://urn.fi/urn:nbn:fi:sks-kbg-006242</a></td>
+<td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1994-11-13</td>
-<td align="left">2025-03-03T10:09:23</td>
+<td align="left">2026-12-06T18:47:58+02:00</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2518" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2518</a>
 </td>
 <td align="left">poet, priest, member of parliament</td>
 <td align="left">runoilija, pappi, kansanedustaja</td>
 <td align="left">diktare, präst, riksdagsledamot</td>
-<td align="left">poets, skalder, lyriker, runoilijat, poeter, lyyrikot,
-papit, pastors, pastorit, präster, clergymen, pastorer, priests,
-minister, riksdagsmän, riksdagsledamöter, members of parliament,
-kansanedustajat, riksdagskvinnor</td>
+<td align="left">lyyrikko, lyriker, poet, skald, clergyman, pastori,
+pastor, pastor, minister, riksdagsman, riksdagskvinna</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:mts" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts</a>:</td>
 <td align="left">
-<a href="http://urn.fi/URN:NBN:fi:au:mts:m3004" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3004</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2671" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2671</a>
+<a href="http://urn.fi/URN:NBN:fi:au:mts:m3004" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3004</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2671" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2671</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2332" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2332</a>
 </td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">2018-11-01</td>
-<td align="left">2024-08-27</td>
+<td align="left">NA</td>
 <td align="left">
 <a href="http://www.yso.fi/onto/yso/p3490" class="external-link uri">http://www.yso.fi/onto/yso/p3490</a>, <a href="http://www.yso.fi/onto/yso/p5468" class="external-link uri">http://www.yso.fi/onto/yso/p5468</a>, <a href="http://www.yso.fi/onto/yso/p1520" class="external-link uri">http://www.yso.fi/onto/yso/p1520</a>
 </td>
 <td align="left">ALLFO-term, YSO-termi, Nationell RDA-term, Kansallinen
-RDA-termi, Kansallinen RDA-termi, ALLFO-term, YSO-termi, Nationell
+RDA-termi, ALLFO-term, Kansallinen RDA-termi, YSO-termi, Nationell
 RDA-term, ALLFO-term, Nationell RDA-term, YSO-termi, Kansallinen
 RDA-termi</td>
 <td align="left">RDF/XML, TURTLE, JSON-LD</td>
@@ -2268,13 +2336,13 @@ RDA-termi</td>
 <td align="left">Lapua</td>
 <td align="left">Lapua</td>
 <td align="left">Lappo</td>
-<td align="right">62.97017</td>
-<td align="right">23.00757</td>
+<td align="right">62.97046</td>
+<td align="right">23.00803</td>
 <td align="left">Lapua</td>
 <td align="left">Lapua</td>
 <td align="left">Lappo</td>
-<td align="right">62.97017</td>
-<td align="right">23.00757</td>
+<td align="right">62.97046</td>
+<td align="right">23.00803</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -2286,6 +2354,10 @@ RDA-termi</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">literature, politics, music, theology</td>
+<td align="left">NA</td>
+<td align="left">Finnish</td>
 </tr>
 <tr class="even">
 <td align="left">000864212</td>
@@ -2385,6 +2457,10 @@ RDA-termi</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="odd">
@@ -2487,6 +2563,10 @@ religionsuppfattning.</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="even">
 <td align="left">000864215</td>
@@ -2519,8 +2599,9 @@ religionsuppfattning.</td>
 <td align="left"></td>
 <td align="left">000101747</td>
 <td align="left"><a href="http://urn.fi/URN:NBN:fi:au:finaf:000101747" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf:000101747</a></td>
-<td align="left">skos:Concept, <a href="http://rdaregistry.info/Elements/c/C10004" class="external-link uri">http://rdaregistry.info/Elements/c/C10004</a>
-</td>
+<td align="left">
+<a href="http://rdaregistry.info/Elements/c/C10004" class="external-link uri">http://rdaregistry.info/Elements/c/C10004</a>,
+skos:Concept</td>
 <td align="left">Malmivaara, Väinö, 1879-1958</td>
 <td align="left">Malmberg, Väinö Rafael, 1879-1958; Malmivaara, Väinö
 Rafael, 1879-1958; Malmiwaara, Väinö, 1879-1958</td>
@@ -2529,7 +2610,8 @@ Rafael, 1879-1958; Malmiwaara, Väinö, 1879-1958</td>
 <td align="left">Malmiwaara, Väinö, 1879-1958; Malmberg, Väinö Rafael,
 1879-1958; Malmivaara, Väinö Rafael, 1879-1958</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Väinö Malmivaara, Väinö Rafael Malmivaara, Väinö Rafael
+Malmberg, Väinö Malmiwaara</td>
 <td align="left">Malmivaara, Väinö, 1879-1958</td>
 <td align="left">Nimi vuoteen 1906: Väinö Rafael Malmberg, Täydellinen
 nimi: Väinö Rafael Malmivaara</td>
@@ -2538,7 +2620,7 @@ nimi: Väinö Rafael Malmivaara</td>
 <td align="left"><a href="http://www.yso.fi/onto/yso/p105744" class="external-link uri">http://www.yso.fi/onto/yso/p105744</a></td>
 <td align="left"><a href="http://www.yso.fi/onto/yso/p105744" class="external-link uri">http://www.yso.fi/onto/yso/p105744</a></td>
 <td align="left">
-<a href="http://urn.fi/URN:NBN:fi:au:mts:m2770" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2770</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2413" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2413</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2638" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2638</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>
+<a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2638" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2638</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2413" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2413</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2770" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2770</a>
 </td>
 <td align="left"><a href="http://lexvo.org/id/iso639-3/fin" class="external-link uri">http://lexvo.org/id/iso639-3/fin</a></td>
 <td align="left">NA</td>
@@ -2549,51 +2631,47 @@ nimi: Väinö Rafael Malmivaara</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">
-<a href="http://www.yso.fi/onto/yso/p8113" class="external-link uri">http://www.yso.fi/onto/yso/p8113</a>, <a href="http://www.yso.fi/onto/yso/p1808" class="external-link uri">http://www.yso.fi/onto/yso/p1808</a>, <a href="http://www.yso.fi/onto/yso/p15623" class="external-link uri">http://www.yso.fi/onto/yso/p15623</a>, <a href="http://www.yso.fi/onto/yso/p3830" class="external-link uri">http://www.yso.fi/onto/yso/p3830</a>
+<a href="http://www.yso.fi/onto/yso/p8113" class="external-link uri">http://www.yso.fi/onto/yso/p8113</a>, <a href="http://www.yso.fi/onto/yso/p1808" class="external-link uri">http://www.yso.fi/onto/yso/p1808</a>, <a href="http://www.yso.fi/onto/yso/p3830" class="external-link uri">http://www.yso.fi/onto/yso/p3830</a>, <a href="http://www.yso.fi/onto/yso/p15623" class="external-link uri">http://www.yso.fi/onto/yso/p15623</a>
 </td>
 <td align="left">Asteri ID: 000101747, <a href="http://isni.org/isni/0000000013604445" class="external-link uri">http://isni.org/isni/0000000013604445</a>
 </td>
 <td align="left">
 <a href="https://fi.wikipedia.org/wiki/V%C3%A4in%C3%B6_Malmivaara" class="external-link">Wikipedia</a>,
 katsottu 3.5.2019, Kansallisbiografia, katsottu 25.9.2014</td>
-<td align="left">NA</td>
 <td align="left"><a href="http://urn.fi/urn:nbn:fi:sks-kbg-003057" class="external-link uri">http://urn.fi/urn:nbn:fi:sks-kbg-003057</a></td>
+<td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1994-11-13</td>
-<td align="left">2023-04-20T12:29:27</td>
+<td align="left">2026-12-11T00:35:21+02:00</td>
 <td align="left">
-<a href="http://urn.fi/URN:NBN:fi:au:mts:m2770" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2770</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2413" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2413</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2638" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2638</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>
+<a href="http://urn.fi/URN:NBN:fi:au:mts:m3285" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3285</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2638" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2638</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2479" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2479</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2413" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2413</a>
 </td>
-<td align="left">nonfiction writer, poet, bishop, priest</td>
-<td align="left">tietokirjailija, opettaja, runoilija, piispa,
-pappi</td>
-<td align="left">fackboksförfattare, lärare, diktare, biskop, präst</td>
-<td align="left">tietokirjailijat, nonfiction writers, non-fiction
-writers, opettaja (ammatti), lärare (yrke), poets, skalder, lyriker,
-runoilijat, poeter, lyyrikot, bishops, biskopar, piispat, papit,
-pastors, pastorit, präster, clergymen, pastorer, priests, minister</td>
+<td align="left">poet, bishop, priest</td>
+<td align="left">runoilija, piispa, pappi, opettaja</td>
+<td align="left">diktare, biskop, präst, lärare</td>
+<td align="left">lyyrikko, lyriker, poet, skald, clergyman, pastori,
+pastor, pastor, minister, opettaja (ammatti), lärare (yrke)</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:mts" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts</a>:</td>
 <td align="left">
-<a href="http://urn.fi/URN:NBN:fi:au:mts:m3004" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3004</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2671" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2671</a>
+<a href="http://urn.fi/URN:NBN:fi:au:mts:m3004" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m3004</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2671" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2671</a>, <a href="http://urn.fi/URN:NBN:fi:au:mts:m2332" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2332</a>
 </td>
 <td align="left"><a href="http://urn.fi/URN:NBN:fi:au:mts:m2901" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2901</a></td>
 <td align="left">NA</td>
 <td align="left">2018-11-01</td>
-<td align="left">2024-08-27</td>
+<td align="left">NA</td>
 <td align="left">
-<a href="http://www.yso.fi/onto/yso/p5081" class="external-link uri">http://www.yso.fi/onto/yso/p5081</a>, <a href="http://www.yso.fi/onto/yso/p1117" class="external-link uri">http://www.yso.fi/onto/yso/p1117</a>, <a href="http://www.yso.fi/onto/yso/p3490" class="external-link uri">http://www.yso.fi/onto/yso/p3490</a>, <a href="http://www.yso.fi/onto/yso/p5769" class="external-link uri">http://www.yso.fi/onto/yso/p5769</a>, <a href="http://www.yso.fi/onto/yso/p5468" class="external-link uri">http://www.yso.fi/onto/yso/p5468</a>
+<a href="http://www.yso.fi/onto/yso/p3490" class="external-link uri">http://www.yso.fi/onto/yso/p3490</a>, <a href="http://www.yso.fi/onto/yso/p5769" class="external-link uri">http://www.yso.fi/onto/yso/p5769</a>, <a href="http://www.yso.fi/onto/yso/p5468" class="external-link uri">http://www.yso.fi/onto/yso/p5468</a>, <a href="http://www.yso.fi/onto/yso/p1117" class="external-link uri">http://www.yso.fi/onto/yso/p1117</a>
 </td>
-<td align="left">Nationell RDA-term, Kansallinen RDA-termi, ALLFO-term,
-YSO-termi, YSO-termi, Nationell RDA-term, ALLFO-term, Kansallinen
-RDA-termi, ALLFO-term, YSO-termi, Nationell RDA-term, Kansallinen
+<td align="left">ALLFO-term, YSO-termi, Nationell RDA-term, Kansallinen
 RDA-termi, Kansallinen RDA-termi, Nationell RDA-term, ALLFO-term,
-YSO-termi, Kansallinen RDA-termi, ALLFO-term, YSO-termi, Nationell
-RDA-term</td>
+YSO-termi, ALLFO-term, Kansallinen RDA-termi, YSO-termi, Nationell
+RDA-term, YSO-termi, Nationell RDA-term, ALLFO-term, Kansallinen
+RDA-termi</td>
 <td align="left">RDF/XML, TURTLE, JSON-LD</td>
-<td align="left">NA</td>
-<td align="left">nonfiction writer, NA, poet, bishop, priest</td>
+<td align="left"><a href="http://urn.fi/URN:NBN:fi:au:mts:m2770" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2770</a></td>
+<td align="left">poet, bishop, priest, NA, NA</td>
 <td align="left">Kiuruvesi</td>
 <td align="left">Kiuruvesi</td>
 <td align="left">Kiuruvesi</td>
@@ -2615,6 +2693,10 @@ RDA-term</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">literature, music, theology, teaching sector</td>
+<td align="left">NA</td>
+<td align="left">Finnish</td>
 </tr>
 <tr class="odd">
 <td align="left">000864216</td>
@@ -2655,7 +2737,7 @@ RDA-term</td>
 <td align="left">NA</td>
 <td align="left">Malot, Hector Henri</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Hector Henri Malot, Hector Malot</td>
 <td align="left">Malot, Hector</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -2680,7 +2762,7 @@ RDA-term</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1999-02-11</td>
-<td align="left">2020-11-07T15:55:56</td>
+<td align="left">2026-12-04T19:03:28+02:00</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -2717,6 +2799,10 @@ RDA-term</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="even">
@@ -2762,7 +2848,7 @@ kurjuutta ja vääryyttä!.</td>
 <td align="left">NA</td>
 <td align="left">Rautell, Emil Frithiof</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Emil Frithiof Rautell</td>
 <td align="left">Monisti</td>
 <td align="left">Todellinen nimi: Emil Frithiof Rautell</td>
 <td align="left">NA</td>
@@ -2779,16 +2865,15 @@ kurjuutta ja vääryyttä!.</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
-<td align="left">
-<a href="http://isni.org/isni/0000000484580101" class="external-link uri">http://isni.org/isni/0000000484580101</a>, Asteri ID:
-000090724</td>
+<td align="left">Asteri ID: 000090724, <a href="http://isni.org/isni/0000000484580101" class="external-link uri">http://isni.org/isni/0000000484580101</a>
+</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1999-03-01</td>
-<td align="left">2021-11-19T15:23:48</td>
+<td align="left">2026-12-08T05:47:25+02:00</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -2825,6 +2910,10 @@ kurjuutta ja vääryyttä!.</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="odd">
@@ -2927,6 +3016,10 @@ pöytäkirja.</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="even">
 <td align="left">000864219</td>
@@ -3028,6 +3121,10 @@ varandra? /</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="odd">
 <td align="left">000864220</td>
@@ -3072,7 +3169,8 @@ Louhivuori, Oskari Wilho, 1884-1953</td>
 <td align="left">Louhivuori, O. V., 1884-1953; O. W. L., 1884-1953;
 Louhivuori, Oskari Wilho, 1884-1953</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Oskari Wilho Louhivuori, O. W. Louhivuori, O. V.
+Louhivuori</td>
 <td align="left">Louhivuori, O. W., 1884-1953</td>
 <td align="left">Todellinen nimi: O. (Oskari) W. (Wilho) Louhivuori</td>
 <td align="left">1884</td>
@@ -3091,29 +3189,27 @@ Louhivuori, Oskari Wilho, 1884-1953</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
-<td align="left">
-<a href="http://isni.org/isni/0000000396359255" class="external-link uri">http://isni.org/isni/0000000396359255</a>, Asteri ID:
-000084960</td>
-<td align="left">NA</td>
+<td align="left">Asteri ID: 000084960, <a href="http://isni.org/isni/0000000396359255" class="external-link uri">http://isni.org/isni/0000000396359255</a>
+</td>
 <td align="left">NA</td>
 <td align="left"><a href="http://urn.fi/urn:nbn:fi:sks-kbg-000907" class="external-link uri">http://urn.fi/urn:nbn:fi:sks-kbg-000907</a></td>
+<td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1995-10-09</td>
-<td align="left">2025-02-19T18:34:17</td>
+<td align="left">2026-12-04T06:55:37+02:00</td>
 <td align="left"><a href="http://urn.fi/URN:NBN:fi:au:mts:m2612" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2612</a></td>
 <td align="left">economist</td>
 <td align="left">taloustieteilijä</td>
 <td align="left">nationalekonom</td>
-<td align="left">nationalekonomer, economists, ekonomister, ekonomistit,
-taloustieteilijät</td>
+<td align="left">ekonomist, ekonomisti</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:mts" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts</a>:</td>
-<td align="left">NA</td>
+<td align="left"><a href="http://urn.fi/URN:NBN:fi:au:mts:m2332" class="external-link uri">http://urn.fi/URN:NBN:fi:au:mts:m2332</a></td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">2018-11-01</td>
-<td align="left">2024-08-27</td>
+<td align="left">NA</td>
 <td align="left"><a href="http://www.yso.fi/onto/yso/p20003" class="external-link uri">http://www.yso.fi/onto/yso/p20003</a></td>
 <td align="left">ALLFO-term, YSO-termi, Nationell RDA-term, Kansallinen
 RDA-termi</td>
@@ -3141,6 +3237,10 @@ RDA-termi</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">Vakuutusmies, 1884-1953, V., 1884-1953</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="even">
 <td align="left">000864221</td>
@@ -3182,7 +3282,7 @@ for Windows</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Pekka Skinnari</td>
 <td align="left">Skinnari, Pekka</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -3199,16 +3299,15 @@ for Windows</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left"><a href="http://www.yso.fi/onto/yso/p26592" class="external-link uri">http://www.yso.fi/onto/yso/p26592</a></td>
-<td align="left">
-<a href="http://isni.org/isni/0000000484469606" class="external-link uri">http://isni.org/isni/0000000484469606</a>, Asteri ID:
-000077783</td>
+<td align="left">Asteri ID: 000077783, <a href="http://isni.org/isni/0000000484469606" class="external-link uri">http://isni.org/isni/0000000484469606</a>
+</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1993-05-07</td>
-<td align="left">2020-11-08T15:48:32</td>
+<td align="left">2026-12-07T01:48:13+02:00</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -3245,6 +3344,10 @@ for Windows</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">computer programmes</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="odd">
@@ -3346,6 +3449,10 @@ for Windows</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="even">
 <td align="left">000864223</td>
@@ -3446,6 +3553,10 @@ for Windows</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="odd">
 <td align="left">000864224</td>
@@ -3488,7 +3599,7 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="left">Manner, Antero Viktor</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Viktor Manner, Antero Viktor Manner</td>
 <td align="left">Manner, Viktor</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -3512,7 +3623,7 @@ skos:Concept</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1999-02-11</td>
-<td align="left">2020-11-08T16:21:48</td>
+<td align="left">2026-12-07T05:56:55+02:00</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -3549,6 +3660,10 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="even">
@@ -3651,6 +3766,10 @@ skos:Concept</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="odd">
 <td align="left">000864226</td>
@@ -3694,7 +3813,7 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="left">Manner, Antero Viktor</td>
 <td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Viktor Manner, Antero Viktor Manner</td>
 <td align="left">Manner, Viktor</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -3718,7 +3837,7 @@ skos:Concept</td>
 <td align="left">
 <a href="http://urn.fi/URN:NBN:fi:au:finaf" class="external-link uri">http://urn.fi/URN:NBN:fi:au:finaf</a>:</td>
 <td align="left">1999-02-11</td>
-<td align="left">2020-11-08T16:21:48</td>
+<td align="left">2026-12-07T05:56:55+02:00</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">NA</td>
@@ -3755,6 +3874,10 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="even">
@@ -3855,6 +3978,10 @@ skos:Concept</td>
 <td align="left">NA</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
 <td align="left">NA</td>
 </tr>
 </tbody>

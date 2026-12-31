@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Overview of Finna Collection • finna</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Overview of Finna Collection">
 </head>
@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">finna</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,7 +43,12 @@
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
-<ul class="navbar-nav"></ul>
+<ul class="navbar-nav">
+<li class="nav-item"><form class="form-inline" role="search">
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
+</form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/fennicahub/finna/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+      </ul>
 </div>
 
 
@@ -59,7 +64,7 @@
       <h1>Overview of Finna Collection</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/fennicahub/finna/blob/main/vignettes/articles/finna_collections.Rmd" class="external-link"><code>vignettes/articles/finna_collections.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/fennicahub/finna/blob/HEAD/vignettes/articles/finna_collections.Rmd" class="external-link"><code>vignettes/articles/finna_collections.Rmd</code></a></small>
       <div class="d-none name"><code>finna_collections.Rmd</code></div>
     </div>
 
@@ -131,7 +136,7 @@ guidelines for accessing the materials.<br>
 series in the collection.</li>
 </ul>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fennicahub.github.io/finna/" class="external-link">finna</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fennicahub.github.io/finna/">finna</a></span><span class="op">)</span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fetch_finna.html">fetch_finna</a></span><span class="op">(</span></span>
 <span>  query <span class="op">=</span> <span class="st">"record_format:ead"</span>,</span>
 <span>  limit <span class="op">=</span> <span class="fl">0</span>,</span>
@@ -144,15 +149,15 @@ series in the collection.</li>
 <span><span class="co">##   value                       translated                   count href           </span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          </span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span> 0/KA/                       Kansallisarkisto           2<span style="text-decoration: underline;">060</span>481 ?lookfor=recor…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> 0/KOTUS/                    Kotimaisten kielten keskus     699 ?lookfor=recor…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span> 0/siirtolaisuusinstituutti/ Siirtolaisuusinstituutti      <span style="text-decoration: underline;">1</span>596 ?lookfor=recor…</span></span></code></pre>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span> 0/KOTUS/                    Kotimaisten kielten keskus     696 ?lookfor=recor…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">3</span> 0/siirtolaisuusinstituutti/ Siirtolaisuusinstituutti      <span style="text-decoration: underline;">1</span>790 ?lookfor=recor…</span></span></code></pre>
 </div>
 </div>
 <div class="section level2">
 <h2 id="example-2-fetching-ead3-records">Example 2: Fetching EAD3 Records<a class="anchor" aria-label="anchor" href="#example-2-fetching-ead3-records"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fennicahub.github.io/finna/" class="external-link">finna</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fennicahub.github.io/finna/">finna</a></span><span class="op">)</span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fetch_finna.html">fetch_finna</a></span><span class="op">(</span></span>
 <span>  query <span class="op">=</span> <span class="st">"record_format:ead3"</span>,</span>
 <span>  limit <span class="op">=</span> <span class="fl">0</span>,</span>
@@ -161,22 +166,23 @@ series in the collection.</li>
 <span>  prettyPrint <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 13 × 4</span></span></span>
+<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 14 × 4</span></span></span>
 <span><span class="co">##    value              translated                              count href        </span></span>
 <span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 1</span> 0/AALTOARKISTO/    Aalto-yliopiston arkisto                <span style="text-decoration: underline;">52</span>163 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 2</span> 0/hka/             Helsingin kaupunginarkisto             <span style="text-decoration: underline;">324</span>271 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 3</span> 0/NLF/             Kansalliskirjasto                       <span style="text-decoration: underline;">94</span>850 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 4</span> 0/kansan_arkisto/  Kansan Arkisto                         <span style="text-decoration: underline;">218</span>482 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 5</span> 0/merkki/          Median museo ja arkisto Merkki          <span style="text-decoration: underline;">10</span>994 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 6</span> 0/pta/             Porvarillisen Työn Arkisto              <span style="text-decoration: underline;">23</span>239 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 7</span> 0/FINLIT/          Suomalaisen Kirjallisuuden Seura        <span style="text-decoration: underline;">38</span>852 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 8</span> 0/elka/            Suomen Elinkeinoelämän Keskusarkisto   <span style="text-decoration: underline;">503</span>112 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 9</span> 0/SCA/             Svenska centralarkivet                  <span style="text-decoration: underline;">13</span>597 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">10</span> 0/SLS/             Svenska litteratursällskapet i Finland  <span style="text-decoration: underline;">70</span>564 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">11</span> 0/tha/             Toimihenkilöarkisto                     <span style="text-decoration: underline;">19</span>898 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">12</span> 0/tyovaen_arkisto/ Työväen Arkisto                        <span style="text-decoration: underline;">263</span>546 ?lookfor=re…</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">13</span> 0/fsd/             Yhteiskuntatieteellinen tietoarkisto     <span style="text-decoration: underline;">2</span>350 ?lookfor=re…</span></span></code></pre>
+<span><span class="co">## <span style="color: #BCBCBC;"> 1</span> 0/AALTOARKISTO/    Aalto-yliopiston arkisto                <span style="text-decoration: underline;">53</span>278 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 2</span> 0/hka/             Helsingin kaupunginarkisto             <span style="text-decoration: underline;">325</span>583 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 3</span> 0/NLF/             Kansalliskirjasto                      <span style="text-decoration: underline;">155</span>456 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 4</span> 0/kansan_arkisto/  Kansan Arkisto                         <span style="text-decoration: underline;">227</span>256 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 5</span> 0/merkki/          Median museo ja arkisto Merkki          <span style="text-decoration: underline;">16</span>150 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 6</span> 0/pta/             Porvarillisen Työn Arkisto              <span style="text-decoration: underline;">25</span>733 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 7</span> 0/FINLIT/          Suomalaisen Kirjallisuuden Seura        <span style="text-decoration: underline;">47</span>249 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 8</span> 0/elka/            Suomen Elinkeinoelämän Keskusarkisto   <span style="text-decoration: underline;">662</span>205 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 9</span> 0/SCA/             Svenska centralarkivet                  <span style="text-decoration: underline;">13</span>899 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">10</span> 0/SLS/             Svenska litteratursällskapet i Finland  <span style="text-decoration: underline;">77</span>374 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">11</span> 0/tha/             Toimihenkilöarkisto                     <span style="text-decoration: underline;">20</span>174 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">12</span> 0/tyovaen_arkisto/ Työväen Arkisto                        <span style="text-decoration: underline;">269</span>263 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">13</span> 0/fsd/             Yhteiskuntatieteellinen tietoarkisto     <span style="text-decoration: underline;">2</span>362 ?lookfor=re…</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">14</span> 0/AA_arch/         Åbo Akademin arkistokokoelmat          <span style="text-decoration: underline;">246</span>538 ?lookfor=re…</span></span></code></pre>
 <p>More Metadata Formats in Finna can be found in the <a href="https://www.kiwi.fi/display/Finna/OAI-PMH+Harvesting+Interface+for+Finna%27s+Index" class="external-link">link</a>
 here.</p>
 </div>
