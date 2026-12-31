@@ -12,8 +12,10 @@
 #' @return A tibble containing the record IDs and their respective publishers.
 #'
 #' @examples
+#' \dontrun{
 #' publishers <- search_publisher("sibelius", limit = 10)
 #' print(publishers)
+#' }
 #' @export
 search_publisher <- function(query = NULL,
                              limit = 100,

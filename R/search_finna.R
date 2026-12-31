@@ -28,8 +28,10 @@
 #' @return A tibble containing the search results with relevant fields extracted and provenance information.
 #'
 #' @examples
+#' \dontrun{
 #' search_results <- search_finna("sibelius", sort = "main_date_str desc", limit = 100)
 #' print(search_results)
+#' }
 #' @export
 search_finna <- function(query = NULL,#lookfor
                          type = "AllFields",

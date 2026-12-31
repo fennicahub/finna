@@ -34,8 +34,10 @@ The \code{refine_metadata} function cleans and standardizes Finna metadata by:
 }
 }
 \examples{
+\dontrun{
 library(finna)
 sibelius_data <- search_finna("sibelius")
 refine_metadata(sibelius_data, fill_na = TRUE, verbose = TRUE)
+}
 
 }

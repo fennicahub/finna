@@ -24,7 +24,6 @@ Imports:
     ggplot2,
     readr,
     tibble,
-    curl,
     progress,
     purrr,
     utils

@@ -37,11 +37,13 @@ This helper is intended for quick dataset characterization (e.g., Methods,
 appendices, QC notes) after retrieving records with the package.
 }
 \examples{
+\dontrun{
 record <- search_finna("sibelius")
 overview <- summarize_metadata(
   record,
   fields = c("id", "Title","Author","Year", "Language", "Formats",
   "Subjects", "Library", "Series", "last_indexed"))
   overview
+}
 
 }

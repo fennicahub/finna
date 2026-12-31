@@ -25,12 +25,14 @@
 #' }
 #'
 #' @examples
+#' \dontrun{
 #' record <- search_finna("sibelius")
 #' overview <- summarize_metadata(
 #'   record,
 #'   fields = c("id", "Title","Author","Year", "Language", "Formats",
 #'   "Subjects", "Library", "Series", "last_indexed"))
 #'   overview
+#' }
 #'
 #' @export
 summarize_metadata <- function(data, fields = NULL, top_n = 3) {

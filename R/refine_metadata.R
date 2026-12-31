@@ -16,9 +16,11 @@
 #' @import dplyr
 #' @export
 #' @examples
+#' \dontrun{
 #' library(finna)
 #' sibelius_data <- search_finna("sibelius")
 #' refine_metadata(sibelius_data, fill_na = TRUE, verbose = TRUE)
+#' }
 #'
 refine_metadata <- function(data,
                             fields = c("Title", "Author", "Year", "Language",

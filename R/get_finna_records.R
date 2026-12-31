@@ -15,8 +15,10 @@
 #'
 #' @importFrom stats reorder setNames
 #' @examples
+#' \dontrun{
 #' records <- get_finna_records("fikka.3405646", field = "title", prettyPrint = TRUE, lng = "en-gb")
 #' print(records)
+#' }
 #' @export
 #' @importFrom httr GET status_code content
 

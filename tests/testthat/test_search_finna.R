@@ -1,4 +1,6 @@
 test_that("search_finna performs a basic search correctly", {
+  skip_if_no_finna()
+
   # Test 1: Basic Search
   search_results <- suppressWarnings(search_finna("sibelius", type = "Author"))
   expect_true(is.data.frame(search_results), "The result should be a data frame.")
@@ -39,4 +41,3 @@ test_that("search_finna performs a basic search correctly", {
   expect_true("Title" %in% names(search_results_geofilter), "The geofiltered result should contain a 'Title' column.")
   expect_true("Author" %in% names(search_results_geofilter), "The geofiltered result should contain an 'Author' column.")
 })
-
