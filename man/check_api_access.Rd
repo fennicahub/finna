@@ -14,9 +14,9 @@ A logical value:
 }
 }
 \description{
-This function tests whether R can successfully connect to the Finna API by downloading
-the OpenAPI specification from \verb{https://api.finna.fi/api/v1/?openapi}. It returns
-a logical value indicating the accessibility of the API.
+This function tests whether R can use the Finna API by sending one small search
+request to \verb{https://api.finna.fi/v1/search}. It returns \code{TRUE} only if the API
+answers with status 200.
 }
 \examples{
 \dontrun{

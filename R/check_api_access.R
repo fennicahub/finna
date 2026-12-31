@@ -1,9 +1,9 @@
 #' @title Check Access to the Finna API
 #'
 #' @description
-#' This function tests whether R can successfully connect to the Finna API by downloading
-#' the OpenAPI specification from `https://api.finna.fi/api/v1/?openapi`. It returns
-#' a logical value indicating the accessibility of the API.
+#' This function tests whether R can use the Finna API by sending one small search
+#' request to `https://api.finna.fi/v1/search`. It returns `TRUE` only if the API
+#' answers with status 200.
 #'
 #' @return
 #' A logical value:
@@ -11,7 +11,6 @@
 #' - `FALSE`: The API is not accessible.
 #'
 #' @importFrom httr status_code
-#' @importFrom curl curl_download
 #' @export
 #' @md
 #' @examples
@@ -26,19 +25,16 @@
 #' }
 
 check_api_access <- function() {
-  temp <- tempfile()
-  http_url <- "https://api.finna.fi/api/v1/?openapi"
-
-  suppressWarnings(
-    try(
-      curl::curl_download(http_url, temp, quiet = TRUE),
-      silent = TRUE
-    )
+  # Use the same endpoint as search_finna(): a site can be up while the
+  # search API is refusing requests (e.g. a 403 from bot protection).
+  response <- tryCatch(
+    httr::GET(
+      "https://api.finna.fi/v1/search",
+      query = list(lookfor = "sibelius", limit = 1),
+      httr::timeout(15)
+    ),
+    error = function(e) NULL
   )
 
-  if (is.na(file.info(temp)$size)) {
-    FALSE
-  } else {
-    TRUE
-  }
+  !is.null(response) && httr::status_code(response) == 200
 }

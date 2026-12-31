@@ -1,5 +1,6 @@
-
 test_that("fetch_finna performs a basic fetch correctly", {
+  skip_if_no_finna()
+
   # Test 1: Basic Fetch
   fetch_results <- suppressWarnings(fetch_finna(query = "record_format:ead", limit = 10))
   expect_true(is.data.frame(fetch_results), "The result should be a data frame.")
@@ -16,6 +17,8 @@ test_that("fetch_finna handles invalid query gracefully", {
 })
 
 test_that("fetch_finna handles empty facet data", {
+  skip_if_no_finna()
+
   # Test 3: Fetch with empty facet data
   fetch_results_empty <- suppressWarnings(fetch_finna(query = "nonexistent_query"))
   expect_true(is.data.frame(fetch_results_empty), "The result should be a data frame even for nonexistent queries.")
@@ -23,6 +26,8 @@ test_that("fetch_finna handles empty facet data", {
 })
 
 test_that("fetch_finna handles parameters correctly", {
+  skip_if_no_finna()
+
   # Test 4: Check different parameters and ensure correct handling
   fetch_results_params <- suppressWarnings(fetch_finna(query = "record_format:ead", limit = 5))
   expect_true(is.data.frame(fetch_results_params), "The result should be a data frame.")

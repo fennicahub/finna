@@ -68,7 +68,6 @@ search_finna <- function(query = NULL,#lookfor
   # Initialize last_indexed filter for pagination beyond 100,000 records
   last_indexed_filter <- NULL
   last_id <- NULL
-  attempt <- 0
   max_attempts <- 5
 
   while (total_fetched < limit) {
@@ -103,20 +102,31 @@ search_finna <- function(query = NULL,#lookfor
       query_params[["filter[id]"]] <- paste0("[", last_id, " TO *]")
     }
 
-    # Execute the GET request and handle potential errors
-    response <- tryCatch(
-      httr::GET(base_url, query = query_params),
-      error = function(e) {
-        warning("Error: Failed to make the request.")
-        return(NULL)
+    # Execute the GET request, retrying on connection errors, 429 and 5xx
+    response <- NULL
+    for (attempt in seq_len(max_attempts)) {
+      response <- tryCatch(
+        httr::GET(base_url, query = query_params, httr::timeout(60)),
+        error = function(e) {
+          warning("Request failed: ", conditionMessage(e))
+          NULL
+        }
+      )
+
+      retry <- is.null(response) ||
+        httr::status_code(response) == 429 ||
+        httr::status_code(response) >= 500
+      if (!retry) break
+
+      if (attempt < max_attempts) {
+        message(sprintf("Attempt %d of %d failed. Retrying in %d seconds...",
+                        attempt, max_attempts, retry_delay))
+        Sys.sleep(retry_delay)
       }
-    )
-    if (!is.null(response) && httr::status_code(response) == 429) {
-      # Handle rate limit (429 Too Many Requests)
-      warning(sprintf("Rate limit hit (429). Retrying in %d seconds...", retry_delay))
-      Sys.sleep(retry_delay)
-      response <- NULL
-      attempt <- attempt + 1
+    }
+
+    if (is.null(response)) {
+      stop("Could not reach the Finna API after ", max_attempts, " attempts.")
     }
 
     # Process the response based on the status code
